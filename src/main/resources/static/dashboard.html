@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>SmartLink — Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<nav class="topbar">
+    <div class="brand">SmartLink</div>
+    <div class="nav-actions">
+        <button id="logoutBtn" class="btn btn-danger">Logout</button>
+    </div>
+</nav>
+
+<main class="page">
+    <section class="card shorten-card">
+        <h2>Shorten a URL</h2>
+        <form id="shortenForm" class="shorten-form">
+            <input id="longUrl" type="url" placeholder="Paste full URL (https://...)" required />
+            <button class="btn btn-primary" type="submit">Shorten</button>
+        </form>
+
+        <div id="shortResult" class="result-box" style="display:none;">
+            <div><strong>Short URL:</strong>
+                <a id="shortUrlLink" href="#" target="_blank" rel="noopener"></a>
+            </div>
+            <div class="result-actions">
+                <button id="copyBtn" class="btn btn-outline">Copy</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="card list-card">
+        <h2>Your URLs</h2>
+
+        <!-- URL card template -->
+        <template id="urlCardTemplate">
+            <div class="url-card">
+                <p><strong>Original:</strong> <span class="orig"></span></p>
+                <p><strong>Short:</strong>
+                    <a class="short" target="_blank" rel="noopener"></a>
+                </p>
+                <p><strong>Visits:</strong> <span class="visits"></span></p>
+
+                <div class="url-actions">
+                    <button class="copy">Copy</button>
+                    <button class="delete">Delete</button>
+                </div>
+            </div>
+        </template>
+
+        <div id="urlList" class="url-list"></div>
+    </section>
+</main>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

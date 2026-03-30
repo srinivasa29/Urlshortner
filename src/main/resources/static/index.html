@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/particles.js"></script>
+</head>
+<body>
+
+<h1>URL Shortener</h1>
+
+<form id="shortenForm">
+    <input type="text" id="longUrl" placeholder="Enter long URL here" required>
+    <button type="submit">Shorten</button>
+</form>
+
+<div id="shortResult"></div>
+
+<a href="login.html">Login</a> |
+<a href="register.html">Register</a> |
+<a href="dashboard.html">Dashboard</a>
+
+<script>
+    document.getElementById("shortenForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const res = await fetch("/api/shorten", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ longUrl: document.getElementById("longUrl").value })
+        });
+
+        const data = await res.json();
+        document.getElementById("shortResult").innerHTML =
+            `<p>Short URL: <a href="${data.shortUrl}" target="_blank">${data.shortUrl}</a></p>`;
+    });
+</script>
+
+</body>
+</html>
